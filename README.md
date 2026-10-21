@@ -1,17 +1,18 @@
+
 # comparador_telefonos
 
-A new Flutter project.
+Un nuevo proyecto de Flutter.
 
-## Getting Started
+## Primeros pasos
 
-This project is a starting point for a Flutter application.
+Este proyecto es un punto de partida para una aplicación desarrollada con Flutter.
 
-A few resources to get you started if this is your first Flutter project:
+Aquí tienes algunos recursos para empezar si este es tu primer proyecto en Flutter:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- [Aprende Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Crea tu primera aplicación en Flutter](https://docs.flutter.dev/get-started/codelab)
+- [Recursos de aprendizaje sobre Flutter](https://docs.flutter.dev/reference/learning-resources)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Si necesitas ayuda para iniciarte en el desarrollo con Flutter, consulta la
+[documentación en línea](https://docs.flutter.dev/), donde encontrarás tutoriales,
+ejemplos, orientación sobre desarrollo móvil y una referencia completa de la API.
