@@ -29,3 +29,5 @@ flutter:
     - assets/logo.png
     - assets/JOKER.jpg
     - assets/users.json
+    - assets/mapa_cofres.png
+    - assets/cofres.json

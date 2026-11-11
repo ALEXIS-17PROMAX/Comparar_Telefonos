@@ -6,6 +6,8 @@ import '../viewmodels/comparison_viewmodel.dart';
 import 'comparison_screen.dart';
 import 'hola_mundo_screen.dart';
 import 'login_screen.dart';
+import 'ruta_juego_screen.dart';
+
 
 const _navy = Color(0xFF1B2A4A);
 const _navyDark = Color(0xFF0D1626);
@@ -185,6 +187,21 @@ class _SearchScreenState extends State<SearchScreen> {
                 : null,
             child: const Text("Comparar teléfonos"),
           ),
+        ),
+        const SizedBox(height: 8),
+                OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: _navy,
+            side: const BorderSide(color: _navy),
+            minimumSize: const Size.fromHeight(52),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const RutaJuegoScreen()),
+          ),
+          icon: const Icon(Icons.map_outlined),
+          label: const Text('Ruta juego'),
         ),
         const SizedBox(height: 8),
         TextButton(
