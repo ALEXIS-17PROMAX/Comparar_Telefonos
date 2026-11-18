@@ -123,3 +123,14 @@ class RutaPlanner {
     return ruta;
   }
 }
+
+// se uso una heuristica de 3 pasos 
+
+//vecino cercano(nearest neighbor) desde el punto de inicio , vamo siempre al cofre libre mas cercano y reoetimos hasta tener la
+//cantidad de cofrs deseaos
+
+//2-op toma el recorrido y prueba invertir tramos del camino si al invertitr el tramo la dostancia total baja se queda el cambio
+
+//intercambio de cofres: para cada cofre elegido prueba cambiarlo por uno no elegido y se queda con el cambio si el camino total se acorta 
+
+// despues vuelve a usar el 2-op esto mejora cuales cofres entran, no solo el orden 

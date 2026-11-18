@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'models/rotor_controller.dart';
 import 'viewmodels/comparison_viewmodel.dart';
 import 'views/login_screen.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => ComparisonViewModel(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ComparisonViewModel()),
+        ChangeNotifierProvider(create: (_) => RotorController()..cargar()),
+      ],
       child: const ComparadorApp(),
     ),
   );
