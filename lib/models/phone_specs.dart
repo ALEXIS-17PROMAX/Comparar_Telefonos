@@ -1,3 +1,8 @@
+/// La API "Mobile Phone Specs Database" devuelve las especificaciones
+/// agrupadas en objetos anidados con nombres como "gsmDisplayDetails",
+/// "gsmBatteryDetails", etc. Este modelo recorre el JSON de forma
+/// genérica (sin asumir cada nombre de campo de antemano), así que
+/// muestra automáticamente cualquier categoría que la API traiga.
 class SpecSection {
   final String title;
   final Map<String, String> specs;
@@ -5,6 +10,7 @@ class SpecSection {
   SpecSection({required this.title, required this.specs});
 }
 
+/// Traducciones amigables para las categorías conocidas de esta API.
 const Map<String, String> _sectionTitles = {
   'gsmnetworkdetails': 'Red',
   'gsmlaunchdetails': 'Lanzamiento',
@@ -30,6 +36,7 @@ String _titleFor(String rawKey) {
   return clean.isEmpty ? rawKey : clean[0].toUpperCase() + clean.substring(1);
 }
 
+/// Convierte camelCase tipo "networkTechnology" -> "Network Technology"
 String _fieldTitleFor(String rawKey) {
   final spaced = rawKey.replaceAllMapped(RegExp(r'([A-Z])'), (m) => ' ${m.group(1)}');
   final clean = spaced.trim();
@@ -48,6 +55,8 @@ class PhoneSpecs {
 
     json.forEach((key, value) {
       if (value is Map) {
+        // phoneDetails trae el nombre del teléfono (marca + modelo), no
+        // se muestra como sección normal sino que arma el título.
         if (key.toLowerCase() == 'phonedetails') {
           final brand = (value['brandValue'] ?? '').toString();
           final model = (value['modelValue'] ?? '').toString();

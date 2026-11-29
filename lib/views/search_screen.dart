@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../services/auth_service.dart';
 import '../viewmodels/comparison_viewmodel.dart';
 import 'comparison_screen.dart';
-import 'hola_mundo_screen.dart';
+import '../services/auth_service.dart';
 import 'login_screen.dart';
-import 'ruta_juego_screen.dart';
 
 
 const _navy = Color(0xFF1B2A4A);
@@ -188,29 +186,6 @@ class _SearchScreenState extends State<SearchScreen> {
             child: const Text("Comparar teléfonos"),
           ),
         ),
-        const SizedBox(height: 8),
-                OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: _navy,
-            side: const BorderSide(color: _navy),
-            minimumSize: const Size.fromHeight(52),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          ),
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const RutaJuegoScreen()),
-          ),
-          icon: const Icon(Icons.map_outlined),
-          label: const Text('Ruta juego'),
-        ),
-        const SizedBox(height: 8),
-        TextButton(
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const HolaMundoScreen()),
-          ),
-          child: const Text("Ver Hola Mundo (prueba)", style: TextStyle(color: _slate)),
-        ),
       ],
     );
   }
@@ -269,6 +244,7 @@ class _Header extends StatelessWidget {
                   ),
                   IconButton(
                     onPressed: () async {
+                      context.read<ComparisonViewModel>().reset();
                       await AuthService().logout();
                       if (!context.mounted) return;
                       Navigator.pushAndRemoveUntil(
@@ -541,7 +517,7 @@ class _PhoneCardState extends State<_PhoneCard> {
                 child: ListView.separated(
                   shrinkWrap: true,
                   itemCount: widget.suggestions.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1, color: _border),
+                  separatorBuilder: (context, index) => const Divider(height: 1, color: _border),
                   itemBuilder: (context, i) {
                     final s = widget.suggestions[i];
                     return ListTile(

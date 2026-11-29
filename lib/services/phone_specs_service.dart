@@ -6,7 +6,8 @@ import '../models/phone_specs.dart';
 class PhoneSpecsService {
   static const String _host = 'mobile-phone-specs-database.p.rapidapi.com';
   static const String baseUrl = 'https://$_host';
-     static const String apiKey = 'TU_API_KEY';
+  // Pon aquí tu clave de RapidAPI. Sin ella, la app usa los datos de ejemplo sin conexión.
+  static const String apiKey = 'TU_API_KEY';
 
   Map<String, String> get _headers => {
         'X-RapidAPI-Key': apiKey,

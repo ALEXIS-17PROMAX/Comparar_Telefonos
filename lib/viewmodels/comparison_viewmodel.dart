@@ -54,13 +54,8 @@ class ComparisonViewModel extends ChangeNotifier {
   LoadStatus loadingStatus = LoadStatus.idle;
 
   Future<void> loadBrands() async {
-    // 🛡️ GUARDA: Si las marcas ya están cargadas o hay una petición activa, frena para evitar el error 429
-    if (brands.isNotEmpty || brandsStatus == LoadStatus.loading) return;
-
     brandsStatus = LoadStatus.loading;
-    errorMessage = null; // Limpia errores anteriores
     notifyListeners();
-
     try {
       brands = await _service.getBrands();
       brandsStatus = LoadStatus.idle;
@@ -88,7 +83,6 @@ class ComparisonViewModel extends ChangeNotifier {
       return;
     }
 
-    errorMessage = null; // Limpia mensaje de error al realizar una nueva búsqueda
     _setSuggestions(slotA, [], LoadStatus.loading);
 
     try {
@@ -148,7 +142,6 @@ class ComparisonViewModel extends ChangeNotifier {
     final brand = parts[0];
     final model = parts[1];
 
-    errorMessage = null; // Limpia mensajes de error
     loadingStatus = LoadStatus.loading;
     if (slotA) {
       brandA = brand;
@@ -176,22 +169,18 @@ class ComparisonViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get readyToCompare => phoneA != null && phoneB != null;
-
-  /// Método para limpiar los datos seleccionados al cerrar sesión
+  /// Limpia las dos selecciones (por ejemplo al cerrar sesión).
   void reset() {
-    brandA = null;
-    modelA = null;
-    phoneA = null;
-    brandB = null;
-    modelB = null;
-    phoneB = null;
-    suggestionsA.clear();
-    suggestionsB.clear();
-    errorMessage = null;
-    loadingStatus = LoadStatus.idle;
+    suggestionsA = [];
+    suggestionsB = [];
     searchStatusA = LoadStatus.idle;
     searchStatusB = LoadStatus.idle;
+    brandA = modelA = brandB = modelB = null;
+    phoneA = phoneB = null;
+    loadingStatus = LoadStatus.idle;
+    errorMessage = null;
     notifyListeners();
   }
+
+  bool get readyToCompare => phoneA != null && phoneB != null;
 }
