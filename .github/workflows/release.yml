@@ -1,0 +1,83 @@
+name: Release
+
+# En cada push a main compila Android e iOS y publica un release nuevo con
+# los archivos siempre con el mismo nombre, para que estos links funcionen:
+#   .../releases/latest/download/ComparadorTelefonos.apk
+#   .../releases/latest/download/ComparadorTelefonos.ipa
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - name: Renombrar APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk ComparadorTelefonos.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: ComparadorTelefonos.apk
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - name: Crear IPA sin firmar
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr ComparadorTelefonos.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: ComparadorTelefonos.ipa
+
+  release:
+    needs: [android, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publicar release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Comparador de Teléfonos (build ${{ github.run_number }})
+          make_latest: true
+          body: |
+            Compilación automática del commit ${{ github.sha }}.
+
+            - **Android:** `ComparadorTelefonos.apk`
+            - **iPhone:** `ComparadorTelefonos.ipa` (sin firmar, hay que instalarlo con iloader, AltStore o Sideloadly)
+
+            Siempre disponibles en:
+            - https://github.com/${{ github.repository }}/releases/latest/download/ComparadorTelefonos.apk
+            - https://github.com/${{ github.repository }}/releases/latest/download/ComparadorTelefonos.ipa
+          files: |
+            dist/ComparadorTelefonos.apk
+            dist/ComparadorTelefonos.ipa
