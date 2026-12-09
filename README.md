@@ -5,10 +5,8 @@ teléfonos lado a lado y dice en qué aspectos gana cada uno.
 
 **Descargas (siempre la última versión):**
 
-| Plataforma | Archivo |
-| --- | --- |
-| Android | [ComparadorTelefonos.apk](https://github.com/ALEXIS-17PROMAX/Comparar_Telefonos/releases/latest/download/ComparadorTelefonos.apk) |
-| iPhone | [ComparadorTelefonos.ipa](https://github.com/ALEXIS-17PROMAX/Comparar_Telefonos/releases/latest/download/ComparadorTelefonos.ipa) (sin firmar, ver [instalación](#cómo-instalarla)) |
+- Android: https://github.com/ALEXIS-17PROMAX/Comparar_Telefonos/releases/latest/download/comparador_telefonos.apk
+- iPhone (sin firmar, ver instalación): https://github.com/ALEXIS-17PROMAX/Comparar_Telefonos/releases/latest/download/comparador_telefonos-unsigned.ipa
 
 ## Qué es
 
@@ -117,15 +115,13 @@ assets/
 
 ## Stack tecnológico
 
-| Parte | Tecnología |
-| --- | --- |
-| Lenguaje y framework | Dart y Flutter (Material 3) |
-| Arquitectura y estado | MVVM con `provider` |
-| Peticiones HTTP | `http` |
-| Almacenamiento | `shared_preferences`, `path_provider` y archivo JSON |
-| Seguridad | `bcrypt` |
-| Datos | API Mobile Phone Specs Database (RapidAPI) |
-| Compilación y releases | GitHub Actions |
+- Lenguaje y framework: Dart y Flutter (Material 3).
+- Arquitectura y estado: MVVM con `provider`.
+- Peticiones HTTP: `http`.
+- Almacenamiento: `shared_preferences`, `path_provider` y un archivo JSON.
+- Seguridad: `bcrypt`.
+- Datos: API Mobile Phone Specs Database (RapidAPI).
+- Compilación y releases: GitHub Actions.
 
 ## Cómo desarrollar la app
 
@@ -155,9 +151,10 @@ Cada `git push` a la rama `main` ejecuta `.github/workflows/release.yml`, que:
 
 1. Compila el **APK** de Android en un servidor Linux.
 2. Compila el **IPA** sin firmar de iOS en un servidor macOS.
-3. Publica un **release nuevo** con los dos archivos, siempre con el mismo nombre, por
-   lo que los links `releases/latest/download/ComparadorTelefonos.apk` y
-   `.../ComparadorTelefonos.ipa` siempre apuntan a la última versión.
+3. Publica un **release** con la etiqueta `build` (reemplaza al anterior) con los dos
+   archivos: `comparador_telefonos.apk` y `comparador_telefonos-unsigned.ipa`, el nombre
+   sale del campo `name` de `pubspec.yaml`. Así los links de descarga de arriba siempre
+   apuntan a la última versión.
 
 ### A mano
 
